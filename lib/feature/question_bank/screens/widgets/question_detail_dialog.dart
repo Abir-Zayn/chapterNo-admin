@@ -11,6 +11,7 @@ class QuestionDetailDialog extends StatelessWidget {
     required this.chapterLabel,
     required this.boardLabel,
     required this.onApplyAction,
+    this.onEditInStudio,
   });
 
   final McqQuestion question;
@@ -20,6 +21,7 @@ class QuestionDetailDialog extends StatelessWidget {
   final String? boardLabel;
   final Future<bool> Function(QuestionBankModerationAction action)
   onApplyAction;
+  final VoidCallback? onEditInStudio;
 
   @override
   Widget build(BuildContext context) {
@@ -222,6 +224,21 @@ class QuestionDetailDialog extends StatelessWidget {
       if (ok && context.mounted) {
         Navigator.of(context).pop();
       }
+    }
+
+    if (onEditInStudio != null) {
+      actions.add(
+        FButton(
+          variant: .outline,
+          mainAxisSize: .min,
+          onPress: () {
+            Navigator.of(context).pop();
+            onEditInStudio!();
+          },
+          prefix: const Icon(FPhosphorIcons.pencilSimpleLine, size: 15),
+          child: const Text('Edit in Studio'),
+        ),
+      );
     }
 
     if (QuestionBankPermissions.canPerformAction(

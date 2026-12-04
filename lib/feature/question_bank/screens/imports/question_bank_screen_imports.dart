@@ -12,4 +12,5 @@ export 'package:chapterno_admin/feature/question_bank/screens/widgets/question_d
 export 'package:chapterno_admin/feature/question_bank/types/question_bank_types.dart';
 export 'package:chapterno_admin/shared/widgets/state_views.dart';
 export 'package:flutter_bloc/flutter_bloc.dart';
+export 'package:go_router/go_router.dart';
 export 'package:material_ui/material_ui.dart';

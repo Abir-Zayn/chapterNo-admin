@@ -17,11 +17,9 @@ import 'package:chapterno_admin/feature/curriculum/types/academic_group.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockBulkImportRepository extends Mock
-    implements BulkImportRepository {}
+class _MockBulkImportRepository extends Mock implements BulkImportRepository {}
 
-class _MockCurriculumRepository extends Mock
-    implements CurriculumRepository {}
+class _MockCurriculumRepository extends Mock implements CurriculumRepository {}
 
 const _level = EducationLevel(
   id: '1',
@@ -78,21 +76,17 @@ void main() {
     curriculumRepository = _MockCurriculumRepository();
   });
 
-  BulkImportCubit buildCubit() => BulkImportCubit(
-    importRepository,
-    curriculumRepository,
-  );
+  BulkImportCubit buildCubit() =>
+      BulkImportCubit(importRepository, curriculumRepository);
 
   void stubHappyContext() {
-    when(
-      () => curriculumRepository.fetchRoot(),
-    ).thenAnswer((_) async => const CurriculumRoot(levels: [_level], boards: [_board]));
-    when(
-      () => curriculumRepository.fetchSubjects(levelId: '1', isActive: true),
-    ).thenAnswer((_) async => [_subject]);
-    when(
-      () => curriculumRepository.fetchChaptersWithTopics(subjectId: '53'),
-    ).thenAnswer((_) async => [_chapter]);
+    when(() => curriculumRepository.fetchRoot()).thenAnswer(
+      (_) async => const CurriculumRoot(levels: [_level], boards: [_board]),
+    );
+    when(() => curriculumRepository.fetchSubjects(levelId: '1', isActive: true))
+        .thenAnswer((_) async => [_subject]);
+    when(() => curriculumRepository.fetchChaptersWithTopics(subjectId: '53'))
+        .thenAnswer((_) async => [_chapter]);
   }
 
   group('BulkImportCubit.loadContext', () {
@@ -104,14 +98,20 @@ void main() {
       },
       act: (cubit) => cubit.loadContext(),
       expect: () => [
-        isA<BulkImportState>()
-            .having((s) => s.status, 'status', BulkImportStatus.loading),
+        isA<BulkImportState>().having(
+          (s) => s.status,
+          'status',
+          BulkImportStatus.loading,
+        ),
         isA<BulkImportState>()
             .having((s) => s.status, 'status', BulkImportStatus.ready)
             .having((s) => s.selectedLevelId, 'levelId', '1')
             .having((s) => s.levels, 'levels', hasLength(1)),
-        isA<BulkImportState>()
-            .having((s) => s.subjects, 'subjects', hasLength(1)),
+        isA<BulkImportState>().having(
+          (s) => s.subjects,
+          'subjects',
+          hasLength(1),
+        ),
         isA<BulkImportState>()
             .having((s) => s.selectedSubjectId, 'subjectId', '53')
             .having((s) => s.isLoadingChapters, 'loadingChapters', true),
@@ -124,15 +124,17 @@ void main() {
     blocTest<BulkImportCubit, BulkImportState>(
       'emits error status when the curriculum fetch fails',
       build: () {
-        when(
-          () => curriculumRepository.fetchRoot(),
-        ).thenThrow(const NetworkFailure('Supabase unreachable'));
+        when(() => curriculumRepository.fetchRoot())
+            .thenThrow(const NetworkFailure('Supabase unreachable'));
         return buildCubit();
       },
       act: (cubit) => cubit.loadContext(),
       expect: () => [
-        isA<BulkImportState>()
-            .having((s) => s.status, 'status', BulkImportStatus.loading),
+        isA<BulkImportState>().having(
+          (s) => s.status,
+          'status',
+          BulkImportStatus.loading,
+        ),
         isA<BulkImportState>()
             .having((s) => s.status, 'status', BulkImportStatus.error)
             .having((s) => s.errorMessage, 'message', 'Supabase unreachable'),
@@ -202,27 +204,29 @@ void main() {
     blocTest<BulkImportCubit, BulkImportState>(
       'submits valid rows and reports the upsert summary',
       build: () {
-        when(
-          () => importRepository.upsertMcqBatch(any()),
-        ).thenAnswer(
+        when(() => importRepository.upsertMcqBatch(any())).thenAnswer(
           (_) async =>
               const McqBatchUpsertResult(inserted: 1, updated: 0, total: 1),
         );
         return buildCubit();
       },
-      seed: () => const BulkImportState(
-        status: BulkImportStatus.ready,
-        selectedLevelId: '1',
-        selectedSubjectId: '53',
-      ).copyWith(subjects: [_subject], chapters: [_chapter], rows: [validDraft()]),
+      seed: () =>
+          const BulkImportState(
+            status: BulkImportStatus.ready,
+            selectedLevelId: '1',
+            selectedSubjectId: '53',
+          ).copyWith(
+            subjects: [_subject],
+            chapters: [_chapter],
+            rows: [validDraft()],
+          ),
       act: (cubit) => cubit.submitValidRows(),
       expect: () => [
-        isA<BulkImportState>()
-            .having(
-              (s) => s.submitPhase,
-              'phase',
-              BulkImportSubmitPhase.submitting,
-            ),
+        isA<BulkImportState>().having(
+          (s) => s.submitPhase,
+          'phase',
+          BulkImportSubmitPhase.submitting,
+        ),
         isA<BulkImportState>()
             .having(
               (s) => s.submitPhase,
@@ -258,9 +262,7 @@ void main() {
     blocTest<BulkImportCubit, BulkImportState>(
       'maps a 42501 rejection to a failure phase with a clear message',
       build: () {
-        when(
-          () => importRepository.upsertMcqBatch(any()),
-        ).thenThrow(
+        when(() => importRepository.upsertMcqBatch(any())).thenThrow(
           const ForbiddenFailure(
             'Server rejected the import (42501): editors cannot overwrite '
             'published or verified MCQs.',
@@ -268,21 +270,29 @@ void main() {
         );
         return buildCubit();
       },
-      seed: () => const BulkImportState(
-        status: BulkImportStatus.ready,
-        selectedLevelId: '1',
-        selectedSubjectId: '53',
-      ).copyWith(subjects: [_subject], chapters: [_chapter], rows: [validDraft()]),
+      seed: () =>
+          const BulkImportState(
+            status: BulkImportStatus.ready,
+            selectedLevelId: '1',
+            selectedSubjectId: '53',
+          ).copyWith(
+            subjects: [_subject],
+            chapters: [_chapter],
+            rows: [validDraft()],
+          ),
       act: (cubit) => cubit.submitValidRows(),
       expect: () => [
+        isA<BulkImportState>().having(
+          (s) => s.submitPhase,
+          'phase',
+          BulkImportSubmitPhase.submitting,
+        ),
         isA<BulkImportState>()
             .having(
               (s) => s.submitPhase,
               'phase',
-              BulkImportSubmitPhase.submitting,
-            ),
-        isA<BulkImportState>()
-            .having((s) => s.submitPhase, 'phase', BulkImportSubmitPhase.failure)
+              BulkImportSubmitPhase.failure,
+            )
             .having((s) => s.errorMessage, 'message', contains('42501'))
             .having((s) => s.errorStatusCode, 'statusCode', 403),
       ],
@@ -291,9 +301,12 @@ void main() {
     blocTest<BulkImportCubit, BulkImportState>(
       'refuses to submit without a selected subject',
       build: () => buildCubit(),
-      seed: () => const BulkImportState(
-        status: BulkImportStatus.ready,
-      ).copyWith(subjects: [_subject], chapters: [_chapter], rows: [validDraft()]),
+      seed: () => const BulkImportState(status: BulkImportStatus.ready)
+          .copyWith(
+            subjects: [_subject],
+            chapters: [_chapter],
+            rows: [validDraft()],
+          ),
       act: (cubit) => cubit.submitValidRows(),
       verify: (cubit) {
         expect(cubit.state.errorMessage, contains('subject'));

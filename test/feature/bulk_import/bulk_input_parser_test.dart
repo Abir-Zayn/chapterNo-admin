@@ -38,9 +38,9 @@ void main() {
     test('parses an array of row objects with alias keys', () {
       final parsed = parseBulkInput(
         '[{"external_code": "SMK-1", "title": "প্রশ্ন", '
-            '"options": ["ক", "খ", "গ", "ঘ"], "correct_option": "1", '
-            '"level": "l3", "explaination": "ব্যাখ্যা", '
-            '"chapter_code": "ch01"}]',
+        '"options": ["ক", "খ", "গ", "ঘ"], "correct_option": "1", '
+        '"level": "l3", "explaination": "ব্যাখ্যা", '
+        '"chapter_code": "ch01"}]',
       );
       expect(parsed.isOk, isTrue);
       final row = parsed.rows.single;

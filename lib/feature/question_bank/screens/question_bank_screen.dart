@@ -201,6 +201,7 @@ class _QuestionBankScreenState extends State<QuestionBankScreen> {
               questionIds: [question.id],
               action: action,
             ),
+            onEditInStudio: () => context.go('/mcq-studio?id=${question.id}'),
           ),
         );
       },

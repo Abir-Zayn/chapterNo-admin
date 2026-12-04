@@ -34,7 +34,9 @@ class SharedMathPreviewText extends StatelessWidget {
       TextSpan(children: _buildSpans(baseStyle)),
       softWrap: true,
       maxLines: maxLines,
-      overflow: overflow ?? (maxLines != null ? TextOverflow.ellipsis : TextOverflow.clip),
+      overflow:
+          overflow ??
+          (maxLines != null ? TextOverflow.ellipsis : TextOverflow.clip),
     );
   }
 

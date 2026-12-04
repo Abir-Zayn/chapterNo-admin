@@ -3,7 +3,7 @@
 Serves the Flutter web build of the ChapterNo admin dashboard from a
 Workers KV namespace and proxies the Supabase API so credentials never
 ship to the client. Deployed at
-https://chapterno-dashboard.kiroclaude902.workers.dev.
+https://chapterno-dashboard.chapterno.workers.dev.
 
 ## How it works
 

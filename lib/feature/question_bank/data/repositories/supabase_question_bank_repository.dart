@@ -42,9 +42,10 @@ final class SupabaseQuestionBankRepository implements QuestionBankRepository {
         query = query.eq('rights_status', filter.rightsStatus!.dbValue);
       }
 
-      final sanitizedSearch = QuestionBankPermissions.sanitizeSearchForPostgrest(
-        filter.searchQuery,
-      );
+      final sanitizedSearch =
+          QuestionBankPermissions.sanitizeSearchForPostgrest(
+            filter.searchQuery,
+          );
       if (sanitizedSearch.isNotEmpty) {
         query = query.or(
           'title.ilike.%$sanitizedSearch%,external_code.ilike.%$sanitizedSearch%',
@@ -58,7 +59,9 @@ final class SupabaseQuestionBankRepository implements QuestionBankRepository {
           .count(CountOption.exact);
 
       final items = response.data
-          .map((row) => McqQuestionModel.fromJson(Map<String, dynamic>.from(row)))
+          .map(
+            (row) => McqQuestionModel.fromJson(Map<String, dynamic>.from(row)),
+          )
           .toList();
 
       return QuestionBankPage(

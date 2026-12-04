@@ -47,8 +47,13 @@ Future<void> bootstrap() async {
         supabaseService: supabaseService,
       );
       final curriculumRepository = GraphQLCurriculumRepository(graphqlService);
-      final bulkImportRepository = SupabaseBulkImportRepository(supabaseService);
+      final bulkImportRepository = SupabaseBulkImportRepository(
+        supabaseService,
+      );
       final questionBankRepository = SupabaseQuestionBankRepository(
+        Supabase.instance.client,
+      );
+      final mcqStudioRepository = SupabaseMcqStudioRepository(
         Supabase.instance.client,
       );
 
@@ -59,6 +64,7 @@ Future<void> bootstrap() async {
           curriculumRepository: curriculumRepository,
           bulkImportRepository: bulkImportRepository,
           questionBankRepository: questionBankRepository,
+          mcqStudioRepository: mcqStudioRepository,
         ),
       );
     },

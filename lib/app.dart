@@ -10,6 +10,7 @@ class ChapterNoAdminApp extends StatefulWidget {
     this.curriculumRepository,
     this.bulkImportRepository,
     this.questionBankRepository,
+    this.mcqStudioRepository,
     this.restoreSessionOnInit = true,
   });
 
@@ -18,6 +19,7 @@ class ChapterNoAdminApp extends StatefulWidget {
   final CurriculumRepository? curriculumRepository;
   final BulkImportRepository? bulkImportRepository;
   final QuestionBankRepository? questionBankRepository;
+  final McqStudioRepository? mcqStudioRepository;
   final bool restoreSessionOnInit;
 
   @override
@@ -79,7 +81,9 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
           title: 'ChapterNo Admin Dashboard',
           debugShowCheckedModeBanner: false,
           supportedLocales: FLocalizations.supportedLocales,
-          localizationsDelegates: const [...FLocalizations.localizationsDelegates],
+          localizationsDelegates: const [
+            ...FLocalizations.localizationsDelegates,
+          ],
           theme: lightTheme.toApproximateMaterialTheme(),
           darkTheme: darkTheme.toApproximateMaterialTheme(),
           themeMode: themeMode,
@@ -108,6 +112,10 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
         if (widget.questionBankRepository != null)
           RepositoryProvider<QuestionBankRepository>.value(
             value: widget.questionBankRepository!,
+          ),
+        if (widget.mcqStudioRepository != null)
+          RepositoryProvider<McqStudioRepository>.value(
+            value: widget.mcqStudioRepository!,
           ),
       ],
       child: MultiBlocProvider(

@@ -29,8 +29,12 @@ abstract final class McqQuestionModel {
       isVerified: map['is_verified'] == true,
       version: _parseInt(map['version']) ?? 1,
       archivedAt: _parseDate(map['archived_at']),
-      createdAt: _parseDate(map['created_at']) ?? DateTime.fromMillisecondsSinceEpoch(0),
-      updatedAt: _parseDate(map['updated_at']) ?? DateTime.fromMillisecondsSinceEpoch(0),
+      createdAt:
+          _parseDate(map['created_at']) ??
+          DateTime.fromMillisecondsSinceEpoch(0),
+      updatedAt:
+          _parseDate(map['updated_at']) ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 

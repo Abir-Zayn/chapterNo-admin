@@ -66,9 +66,9 @@ class SettingsScreen extends StatelessWidget {
                             size: .sm,
                             mainAxisSize: .min,
                             prefix: const Icon(FPhosphorIcons.sun, size: 16),
-                            onPress: () => _safeThemeCubit(
-                              context,
-                            )?.setMode(ThemeMode.light),
+                            onPress: () =>
+                                _safeThemeCubit(context)
+                                    ?.setMode(ThemeMode.light),
                             child: const Text('Light'),
                           ),
                           FButton(
@@ -78,9 +78,9 @@ class SettingsScreen extends StatelessWidget {
                             size: .sm,
                             mainAxisSize: .min,
                             prefix: const Icon(FPhosphorIcons.moon, size: 16),
-                            onPress: () => _safeThemeCubit(
-                              context,
-                            )?.setMode(ThemeMode.dark),
+                            onPress: () =>
+                                _safeThemeCubit(context)
+                                    ?.setMode(ThemeMode.dark),
                             child: const Text('Dark'),
                           ),
                         ],

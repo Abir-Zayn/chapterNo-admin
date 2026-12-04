@@ -97,28 +97,24 @@ void main() {
     curriculumRepo = _MockCurriculumRepository();
 
     when(() => curriculumRepo.fetchRoot()).thenAnswer(
-      (_) async => CurriculumRoot(
-        levels: [_sampleLevel],
-        boards: [_sampleBoard],
-      ),
+      (_) async =>
+          CurriculumRoot(levels: [_sampleLevel], boards: [_sampleBoard]),
     );
-    when(
-      () => curriculumRepo.fetchSubjects(levelId: 'lvl-1', isActive: true),
-    ).thenAnswer((_) async => [_sampleSubject]);
-    when(
-      () => curriculumRepo.fetchChaptersWithTopics(subjectId: '1'),
-    ).thenAnswer((_) async => [_sampleChapter]);
-    when(() => questionRepo.fetchQuestions(any())).thenAnswer(
-      (invocation) async {
-        final filter = invocation.positionalArguments.first as QuestionBankFilter;
-        return QuestionBankPage(
-          items: [_sampleQuestion],
-          totalCount: 50,
-          page: filter.page,
-          pageSize: filter.pageSize,
-        );
-      },
-    );
+    when(() => curriculumRepo.fetchSubjects(levelId: 'lvl-1', isActive: true))
+        .thenAnswer((_) async => [_sampleSubject]);
+    when(() => curriculumRepo.fetchChaptersWithTopics(subjectId: '1'))
+        .thenAnswer((_) async => [_sampleChapter]);
+    when(() => questionRepo.fetchQuestions(any())).thenAnswer((
+      invocation,
+    ) async {
+      final filter = invocation.positionalArguments.first as QuestionBankFilter;
+      return QuestionBankPage(
+        items: [_sampleQuestion],
+        totalCount: 50,
+        page: filter.page,
+        pageSize: filter.pageSize,
+      );
+    });
   });
 
   group('QuestionBankCubit', () {

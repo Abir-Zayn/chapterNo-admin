@@ -40,12 +40,8 @@ class AppRouter {
             ),
             GoRoute(
               path: '/mcq-studio',
-              builder: (_, _) => const MilestonePlaceholderScreen(
-                title: 'Bangla MCQ Studio',
-                milestoneCode: 'Milestone 3',
-                description: 'Author Simple, Multiple-Completion (i, ii, iii), and Stimulus MCQs in UTF-8 Bangla with a live 360dp student preview.',
-                icon: FPhosphorIcons.pencilSimpleLine,
-              ),
+              builder: (_, state) =>
+                  McqStudioScreen(questionId: state.uri.queryParameters['id']),
             ),
             GoRoute(
               path: '/bulk-import',

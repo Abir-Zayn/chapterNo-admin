@@ -52,27 +52,27 @@ class AppEmptyView extends StatelessWidget {
             padding: const EdgeInsets.all(28),
             child: SingleChildScrollView(
               child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 32, color: colors.mutedForeground),
-                const SizedBox(height: 12),
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: context.theme.typography.body.lg.copyWith(
-                    fontWeight: FontWeight.w600,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 32, color: colors.mutedForeground),
+                  const SizedBox(height: 12),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: context.theme.typography.body.lg.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  subtitle,
-                  textAlign: TextAlign.center,
-                  style: context.theme.typography.body.sm.copyWith(
-                    color: colors.mutedForeground,
+                  const SizedBox(height: 6),
+                  Text(
+                    subtitle,
+                    textAlign: TextAlign.center,
+                    style: context.theme.typography.body.sm.copyWith(
+                      color: colors.mutedForeground,
+                    ),
                   ),
-                ),
-                if (action != null) ...[const SizedBox(height: 18), action!],
-              ],
+                  if (action != null) ...[const SizedBox(height: 18), action!],
+                ],
               ),
             ),
           ),

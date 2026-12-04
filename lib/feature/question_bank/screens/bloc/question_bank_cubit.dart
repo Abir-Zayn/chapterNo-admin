@@ -63,12 +63,7 @@ class QuestionBankCubit extends Cubit<QuestionBankState> {
   }
 
   Future<void> fetchCurrentPage() async {
-    emit(
-      state.copyWith(
-        isFetchingPage: true,
-        clearError: true,
-      ),
-    );
+    emit(state.copyWith(isFetchingPage: true, clearError: true));
     try {
       final result = await _fetchPage(state.filter);
       final visibleIds = result.items.map((item) => item.id).toSet();
@@ -350,11 +345,7 @@ class QuestionBankCubit extends Cubit<QuestionBankState> {
   }) async {
     if (questionIds.isEmpty || state.isModerating) return false;
     emit(
-      state.copyWith(
-        isModerating: true,
-        clearError: true,
-        clearFeedback: true,
-      ),
+      state.copyWith(isModerating: true, clearError: true, clearFeedback: true),
     );
     try {
       await _moderate(questionIds: questionIds, action: action);
