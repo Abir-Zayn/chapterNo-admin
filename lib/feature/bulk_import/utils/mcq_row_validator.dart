@@ -69,7 +69,9 @@ abstract final class McqRowValidator {
           'correct_ans "${draft.correctAns}" does not match an option key.',
         );
       } else if (matched.first.isBlank) {
-        errors.add('correct_ans "${draft.correctAns}" points to an empty option.');
+        errors.add(
+          'correct_ans "${draft.correctAns}" points to an empty option.',
+        );
       }
     }
 

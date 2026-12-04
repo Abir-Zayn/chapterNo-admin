@@ -5,7 +5,20 @@
 abstract final class BijoyDetector {
   // Latin-1 Supplement characters that legitimately appear in science text.
   static const Set<String> _safeLatin1 = {
-    '°', '±', '²', '³', '¹', 'µ', '·', '¼', '½', '¾', '×', '÷', '¬', '§',
+    '°',
+    '±',
+    '²',
+    '³',
+    '¹',
+    'µ',
+    '·',
+    '¼',
+    '½',
+    '¾',
+    '×',
+    '÷',
+    '¬',
+    '§',
   };
 
   /// Returns a row-level error message when [text] looks like legacy Bijoy

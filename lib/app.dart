@@ -1,4 +1,4 @@
-// Root widget wiring RepositoryProvider, BlocProvider, and GoRouter.
+// Root widget wiring RepositoryProvider, BlocProvider, GoRouter, and the Forui theme.
 // Uses constructor dependency injection without Riverpod or get_it.
 import 'imports/app_imports.dart';
 
@@ -9,6 +9,8 @@ class ChapterNoAdminApp extends StatefulWidget {
     required this.authRepository,
     this.curriculumRepository,
     this.bulkImportRepository,
+    this.questionBankRepository,
+    this.mcqStudioRepository,
     this.restoreSessionOnInit = true,
   });
 
@@ -16,6 +18,8 @@ class ChapterNoAdminApp extends StatefulWidget {
   final AuthRepository authRepository;
   final CurriculumRepository? curriculumRepository;
   final BulkImportRepository? bulkImportRepository;
+  final QuestionBankRepository? questionBankRepository;
+  final McqStudioRepository? mcqStudioRepository;
   final bool restoreSessionOnInit;
 
   @override
@@ -27,6 +31,7 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
   late final ThemeCubit _themeCubit;
   CurriculumCubit? _curriculumCubit;
   BulkImportCubit? _bulkImportCubit;
+  QuestionBankCubit? _questionBankCubit;
   late final AppRouter _appRouter;
 
   @override
@@ -44,6 +49,13 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
         widget.curriculumRepository!,
       );
     }
+    if (widget.curriculumRepository != null &&
+        widget.questionBankRepository != null) {
+      _questionBankCubit = QuestionBankCubit(
+        widget.questionBankRepository!,
+        widget.curriculumRepository!,
+      );
+    }
     _appRouter = AppRouter(authCubit: _authCubit, envConfig: widget.envConfig);
     if (widget.restoreSessionOnInit) {
       _authCubit.restoreSession();
@@ -55,6 +67,7 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
     _appRouter.dispose();
     _curriculumCubit?.close();
     _bulkImportCubit?.close();
+    _questionBankCubit?.close();
     _themeCubit.close();
     _authCubit.close();
     super.dispose();
@@ -67,10 +80,20 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
         return MaterialApp.router(
           title: 'ChapterNo Admin Dashboard',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.light(),
-          darkTheme: AppTheme.dark(),
+          supportedLocales: FLocalizations.supportedLocales,
+          localizationsDelegates: const [
+            ...FLocalizations.localizationsDelegates,
+          ],
+          theme: lightTheme.toApproximateMaterialTheme(),
+          darkTheme: darkTheme.toApproximateMaterialTheme(),
           themeMode: themeMode,
           routerConfig: _appRouter.router,
+          builder: (context, child) => FTheme(
+            data: Theme.brightnessOf(context) == Brightness.light
+                ? lightTheme
+                : darkTheme,
+            child: FToaster(child: FTooltipGroup(child: child!)),
+          ),
         );
       },
     );
@@ -86,6 +109,14 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
           RepositoryProvider<BulkImportRepository>.value(
             value: widget.bulkImportRepository!,
           ),
+        if (widget.questionBankRepository != null)
+          RepositoryProvider<QuestionBankRepository>.value(
+            value: widget.questionBankRepository!,
+          ),
+        if (widget.mcqStudioRepository != null)
+          RepositoryProvider<McqStudioRepository>.value(
+            value: widget.mcqStudioRepository!,
+          ),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -95,6 +126,8 @@ class _ChapterNoAdminAppState extends State<ChapterNoAdminApp> {
             BlocProvider<CurriculumCubit>.value(value: _curriculumCubit!),
           if (_bulkImportCubit != null)
             BlocProvider<BulkImportCubit>.value(value: _bulkImportCubit!),
+          if (_questionBankCubit != null)
+            BlocProvider<QuestionBankCubit>.value(value: _questionBankCubit!),
         ],
         child: app,
       ),

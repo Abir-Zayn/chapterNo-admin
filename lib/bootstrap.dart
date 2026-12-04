@@ -47,7 +47,15 @@ Future<void> bootstrap() async {
         supabaseService: supabaseService,
       );
       final curriculumRepository = GraphQLCurriculumRepository(graphqlService);
-      final bulkImportRepository = SupabaseBulkImportRepository(supabaseService);
+      final bulkImportRepository = SupabaseBulkImportRepository(
+        supabaseService,
+      );
+      final questionBankRepository = SupabaseQuestionBankRepository(
+        Supabase.instance.client,
+      );
+      final mcqStudioRepository = SupabaseMcqStudioRepository(
+        Supabase.instance.client,
+      );
 
       runApp(
         ChapterNoAdminApp(
@@ -55,6 +63,8 @@ Future<void> bootstrap() async {
           authRepository: authRepository,
           curriculumRepository: curriculumRepository,
           bulkImportRepository: bulkImportRepository,
+          questionBankRepository: questionBankRepository,
+          mcqStudioRepository: mcqStudioRepository,
         ),
       );
     },
@@ -81,19 +91,21 @@ class _BootstrapErrorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      home: Scaffold(
-        backgroundColor: AppColors.canvas,
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: AppErrorBanner(
-                title: 'Configuration Error',
-                message: message,
+    return FTheme(
+      data: lightTheme,
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: lightTheme.toApproximateMaterialTheme(),
+        home: FScaffold(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: AppErrorBanner(
+                  title: 'Configuration Error',
+                  message: message,
+                ),
               ),
             ),
           ),

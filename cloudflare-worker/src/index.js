@@ -49,17 +49,22 @@ const MIME = {
   symbols: 'text/plain; charset=utf-8',
 };
 
-// Files whose content can change on every deploy: caches must revalidate.
-const NO_CACHE = new Set([
-  '/index.html',
-  '/flutter.js',
-  '/flutter_bootstrap.js',
-  '/flutter_service_worker.js',
-  '/manifest.json',
-  '/version.json',
-  '/.last_build_id',
-  '/main.dart.js',
-]);
+// Flutter web filenames are not content-hashed (FontManifest.json, tree-shaken
+// icon fonts, main.dart.js all change in place), so browsers must revalidate
+// every asset. The ETag turns unchanged files into body-less 304s.
+async function assetResponse(request, body, type) {
+  const digest = await crypto.subtle.digest('SHA-1', body);
+  const hex = [...new Uint8Array(digest)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+  const etag = `"${hex}"`;
+  const headers = { 'content-type': type, 'cache-control': 'no-cache', etag };
+  // Cloudflare may weaken the ETag (W/ prefix) when it compresses.
+  if (request.headers.get('if-none-match')?.includes(etag)) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(body, { status: 200, headers });
+}
 
 function contentType(path) {
   const dot = path.lastIndexOf('.');
@@ -166,27 +171,13 @@ export default {
     const path = url.pathname === '/' ? '/index.html' : url.pathname;
     const body = await readAsset(env, path);
     if (body !== null) {
-      return new Response(body, {
-        status: 200,
-        headers: {
-          'content-type': contentType(path),
-          'cache-control': NO_CACHE.has(path)
-            ? 'no-cache'
-            : 'public, max-age=86400',
-        },
-      });
+      return assetResponse(request, body, contentType(path));
     }
     // SPA fallback: client-side routes get the app shell.
     const shell = await readAsset(env, '/index.html');
     if (shell === null) {
       return Response.json({ error: 'not_found' }, { status: 404 });
     }
-    return new Response(shell, {
-      status: 200,
-      headers: {
-        'content-type': 'text/html; charset=utf-8',
-        'cache-control': 'no-cache',
-      },
-    });
+    return assetResponse(request, shell, 'text/html; charset=utf-8');
   },
 };

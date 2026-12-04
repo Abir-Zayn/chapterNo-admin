@@ -94,9 +94,8 @@ class BulkImportState extends Equatable {
       )
       .toList();
 
-  List<Chapter> get activeChapters => chapters
-      .where((chapter) => !chapter.isArchived)
-      .toList();
+  List<Chapter> get activeChapters =>
+      chapters.where((chapter) => !chapter.isArchived).toList();
 
   /// chapter code -> bigint id map used by row validation.
   Map<String, int> get chapterIdsByCode {
@@ -181,9 +180,7 @@ class BulkImportState extends Equatable {
           ? null
           : (selectedBoardId ?? this.selectedBoardId),
       inputMode: inputMode ?? this.inputMode,
-      sourceName: clearSourceName
-          ? null
-          : (sourceName ?? this.sourceName),
+      sourceName: clearSourceName ? null : (sourceName ?? this.sourceName),
       sourceText: sourceText ?? this.sourceText,
       rows: rows ?? this.rows,
       rowFilter: rowFilter ?? this.rowFilter,

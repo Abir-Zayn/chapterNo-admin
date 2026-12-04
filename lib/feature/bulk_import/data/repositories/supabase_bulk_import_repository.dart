@@ -13,11 +13,7 @@ final class SupabaseBulkImportRepository implements BulkImportRepository {
     List<Map<String, dynamic>> items,
   ) async {
     if (items.isEmpty) {
-      return const McqBatchUpsertResult(
-        inserted: 0,
-        updated: 0,
-        total: 0,
-      );
+      return const McqBatchUpsertResult(inserted: 0, updated: 0, total: 0);
     }
     try {
       final result = await _supabase.rpc(

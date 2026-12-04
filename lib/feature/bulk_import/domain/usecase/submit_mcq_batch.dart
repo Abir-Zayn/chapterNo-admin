@@ -17,23 +17,16 @@ class SubmitMcqBatchUseCase {
     void Function(int chunksDone, int chunksTotal)? onProgress,
   }) async {
     if (items.isEmpty) {
-      return const McqBatchUpsertResult(
-        inserted: 0,
-        updated: 0,
-        total: 0,
-      );
+      return const McqBatchUpsertResult(inserted: 0, updated: 0, total: 0);
     }
     final chunks = <List<Map<String, dynamic>>>[];
     for (var start = 0; start < items.length; start += chunkSize) {
-      final end =
-          start + chunkSize > items.length ? items.length : start + chunkSize;
+      final end = start + chunkSize > items.length
+          ? items.length
+          : start + chunkSize;
       chunks.add(items.sublist(start, end));
     }
-    var result = const McqBatchUpsertResult(
-      inserted: 0,
-      updated: 0,
-      total: 0,
-    );
+    var result = const McqBatchUpsertResult(inserted: 0, updated: 0, total: 0);
     for (final (index, chunk) in chunks.indexed) {
       final chunkResult = await _repository.upsertMcqBatch(chunk);
       result = result.merge(chunkResult);
